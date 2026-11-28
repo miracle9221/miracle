@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Проекты</title>
 <meta name="description" content="Коллекция проектов: веб-приложения, боты и небольшие инструменты.">
 <meta property="og:title" content="Проекты">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 <style>
 /* ============ ТЕМА ============ */
 :root{
@@ -324,6 +325,11 @@ h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em;margin:0 0 10px;font-w
 .to-top:hover{border-color:var(--accent);color:var(--accent)}
 .to-top svg{width:18px;height:18px}
 
+/* ============ TELEGRAM MINI APP ============ */
+body.tg-app{overscroll-behavior-y:none}
+body.tg-app .to-top{bottom:calc(22px + env(safe-area-inset-bottom))}
+body.tg-app .toast{bottom:calc(28px + env(safe-area-inset-bottom))}
+
 /* ============ ФУТЕР ============ */
 footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:20px}
 .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;color:var(--muted);font-size:13.5px}
@@ -462,6 +468,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:20px}
    featured    — true, чтобы пометить как избранное
    ========================================================================= */
 const PROJECTS = [
+  {
+    id: "geometry",
+    title: "Подобие треугольников",
+    description: "Викторина для 8 класса: 5 категорий, 25 задач, 3 команды, таймер 45 минут и штрафы за поведение.",
+    tags: ["Игра", "Геометрия", "JavaScript"],
+    year: "2026",
+    emoji: "📐",
+    demo: "projects/geometry/index.html",
+    repo: "",
+    featured: true
+  },
   {
     id: "weather",
     title: "Погода в городе",
@@ -823,10 +840,12 @@ function openFromHash() {
 addEventListener("hashchange", openFromHash);
 
 /* ---------- запуск ---------- */
+window.openProject = openModal; /* используется Telegram Mini App */
 document.getElementById("year").textContent = new Date().getFullYear();
 renderFilters();
 render();
 openFromHash();
 </script>
+<script src="tg.js" defer></script>
 </body>
 </html>
